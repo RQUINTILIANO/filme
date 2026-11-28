@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineList | Formulário</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9; color: #202638;
+        }
+        .container {
+            max-width: 560px; margin: auto;
+            background: white; padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px #17233a12;
+        }
+        h1 { margin-top: 0; color: #172b4d; }
+        label { display: block; margin: 15px 0 6px; font-weight: bold; }
+        input {
+            width: 100%; padding: 11px;
+            border: 1px solid #ccd3df; border-radius: 8px;
+            font-size: 15px;
+        }
+        .erro { color: #b42318; font-size: 13px; }
+        .botoes { display: flex; gap: 10px; margin-top: 22px; }
+        button, a {
+            border: 0; border-radius: 8px; padding: 11px 16px;
+            text-decoration: none; cursor: pointer; font-weight: bold;
+        }
+        button { background: #2457c5; color: white; }
+        a { background: #edf0f5; color: #263247; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 th:text="${filme.id == null ? 'Cadastrar filme' : 'Editar filme'}">
+            Cadastro de filme
+        </h1>
+ 
+        <!-- >>> COMENTE [C14] <<< -->
+        <form th:action="@{/filmes/salvar}" th:object="${filme}" method="post">
+ 
+            <input type="hidden" th:field="*{id}">
+ 
+            <!-- >>> COMENTE [C15] <<< -->
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" th:field="*{titulo}"
+                   placeholder="Ex.: De Volta para o Futuro">
+            <div class="erro" th:errors="*{titulo}"></div>
+ 
+            <label for="genero">Gênero</label>
+            <input type="text" id="genero" th:field="*{genero}"
+                   placeholder="Ex.: Ficção científica">
+            <div class="erro" th:errors="*{genero}"></div>
+ 
+            <label for="ano">Ano de lançamento</label>
+            <input type="number" id="ano" th:field="*{ano}"
+                   min="1888" max="2100" placeholder="Ex.: 1985">
+            <div class="erro" th:errors="*{ano}"></div>
+ 
+            <label for="avaliacao">Avaliação (0 a 10)</label>
+            <input type="number" id="avaliacao" th:field="*{avaliacao}"
+                   min="0" max="10" step="0.1" placeholder="Ex.: 8.5">
+            <div class="erro" th:errors="*{avaliacao}"></div>
+ 
+            <div class="botoes">
+                <button type="submit">Salvar filme</button>
+                <a th:href="@{/filmes}">Voltar</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
